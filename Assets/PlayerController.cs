@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     public PlayerInput playerInput;
+    public Health playerHealthComponent;
 
     private InputAction moveAction;
     private InputAction lookAction;
@@ -28,6 +29,7 @@ public class PlayerController : MonoBehaviour
     public float sprintSpeed = 5f;
     public float targetMoveSpeed;
     public bool moving;
+    public float airTime;
 
     public float currentPlayerWeight;
     public int maxPlayerWeight = 150;
@@ -64,6 +66,7 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         MovePlayer();
+        HandleFallDamage();
     }
 
     void MovePlayer()
@@ -167,6 +170,23 @@ public class PlayerController : MonoBehaviour
                 defaultCamTransform,
                 8f * Time.deltaTime
             );
+        }
+    }
+
+    void HandleFallDamage()
+    {
+        if (controller.isGrounded)
+        {
+            airTime = 0f;
+        }
+        else
+        {
+            airTime += Time.deltaTime;
+        }
+
+        if (airTime > 0)
+        {
+
         }
     }
 }
